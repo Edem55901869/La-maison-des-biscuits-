@@ -1,0 +1,1407 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Maison des Biscuits - Artisans Biscuitiers depuis 1985</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables et reset */
+        :root {
+            --primary: #d4a76a;
+            --secondary: #7b3f00;
+            --accent: #ffb347;
+            --light: #fff7eb;
+            --dark: #3c2a1e;
+            --success: #4caf50;
+            --danger: #f44336;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1587248720328-4daa08f11b9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Sections communes */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--secondary);
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stock-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stock-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .in-stock {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .low-stock {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .out-of-stock {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: var(--danger);
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-details p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            max-width: 900px;
+            margin: 40px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h2 {
+            color: var(--secondary);
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .product-detail-image {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .product-detail-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-detail-info h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .product-detail-price {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .product-detail-description {
+            margin-bottom: 20px;
+        }
+
+        .nutrition-info {
+            margin-top: 20px;
+        }
+
+        .nutrition-info h4 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        /* Cart Styles */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+
+        .cart-item-remove {
+            color: var(--danger);
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            z-index: 3000;
+            transition: opacity 0.5s;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container,
+            .product-detail {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cart-item-info {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .cart-item-quantity {
+                width: 100%;
+                justify-content: flex-start;
+                margin: 15px 0;
+            }
+
+            .cart-item-remove {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-cookie-bite"></i>
+                La Maison des Biscuits
+            </a>
+            
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link">Accueil</a></li>
+                    <li><a href="#products" class="nav-link">Nos Produits</a></li>
+                    <li><a href="#about" class="nav-link">À Propos</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li>
+                        <a href="#" class="cart-icon" id="cart-button">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Des biscuits artisanaux faits avec amour</h1>
+            <p>Découvrez nos délicieuses créations artisanales préparées selon des recettes traditionnelles depuis 1985.</p>
+            <a href="#products" class="btn">Découvrir nos produits</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Délices</h2>
+            </div>
+            
+            <div class="products-grid" id="products-container">
+                <!-- Products will be loaded dynamically with JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Histoire</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="/boutiquebiscuit.jpg" alt="Notre boutique">
+                </div>
+                
+                <div class="about-text">
+                    <h3>Une tradition familiale depuis 1985</h3>
+                    <p>Fondée en 1985 par les grands-parents Durand, La Maison des Biscuits perpétue une tradition familiale de biscuits artisanaux préparés avec des ingrédients soigneusement sélectionnés.</p>
+                    <p>Chaque recette est le fruit de années de perfectionnement et d'amour pour l'art de la pâtisserie. Nous nous engageons à n'utiliser que des ingrédients naturels, sans conservateurs ni additifs artificiels.</p>
+                    <p>Aujourd'hui, la troisième génération de la famille Durand continue de faire vivre ces recettes tout en innovant avec de nouvelles créations pour ravir vos papilles.</p>
+                    <a href="#contact" class="btn">Nous rendre visite</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nous Contacter</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informations de contact</h3>
+                    
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i>Projet fictif </p>
+                        <p><i class="fas fa-phone"></i> +229 01 52 90 21 99</p>
+                        <p><i class="fas fa-envelope"></i> lamaison@desbiscuitsgmail.com</p>
+                    </div>
+                    
+                    <div class="hours">
+                        <h3>Horaires d'ouverture</h3>
+                        <p>Lundi - Vendredi: 9h00 - 19h00</p>
+                        <p>Samedi: 9h00 - 20h00</p>
+                        <p>Dimanche: 10h00 - 16h00</p>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envoyez-nous un message</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Adresse email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.991625693759!2d2.29229261585351!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fe7bd9d092d%3A0x47e66fcc1fbf0b8c!2s12%20Rue%20de%20la%20Gourmandise%2C%2075008%20Paris!5e0!3m2!1sfr!2sfr!4v1625149321234!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content"> <div class="footer-column">
+                    <h3>La Maison des Biscuits</h3>
+                    <p>Artisans biscuitiers depuis 1985, nous perpétuons la tradition des biscuits faits maison avec des ingrédients de qualité.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link">Accueil</a></li>
+                        <li><a href="#products" class="nav-link">Nos produits</a></li>
+                        <li><a href="#about" class="nav-link">Notre histoire</a></li>
+                        <li><a href="#contact" class="nav-link">Nous contacter</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Informations</h3>
+                    <ul>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Politique de retour</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 La Maison des Biscuits. Tous droits réservés.</p>
+                <p>📌 Réalisé par Roxane KIDJO.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalProductTitle">Détails du produit</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="modalProductBody">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Votre Panier</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="cartModalBody">
+                <!-- Cart items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Biscuits à la vanille de Madagascar",
+                description: "Des biscuits subtilement parfumés à la vanille naturelle de Madagascar, avec une texture fondante.",
+                price: 6.90,
+                image: "/bi1.jpg",
+                stock: 42,
+                ingredients: "Farine de blé, beurre, sucre, œufs, vanille de Madagascar, sel",
+                allergens: "Gluten, lait, œufs",
+                nutrition: "Pour 100g: Energie 480kcal, Matières grasses 22g, Glucides 65g, Protéines 6g"
+            },
+            {
+                id: 2,
+                name: "Sablés au chocolat noir",
+                description: "Sablés au beurre garnis de généreux éclats de chocolat noir 70% de cacao.",
+                price: 7.50,
+                image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                stock: 18,
+                ingredients: "Farine de blé, beurre, sucre, chocolat noir 70% (cacao, sucre, beurre de cacao), œufs, sel",
+                allergens: "Gluten, lait, œufs, soja",
+                nutrition: "Pour 100g: Energie 510kcal, Matières grasses 28g, Glucides 60g, Protéines 7g"
+            },
+            {
+                id: 3,
+                name: "Palmiers caramélisés",
+                description: "Palmiers feuilletés au beurre, caramélisés pour un croustillant et un goût irrésistibles.",
+                price: 5.90,
+                image: "/bi2.jpg",
+                stock: 5,
+                ingredients: "Farine de blé, beurre, sucre, sel",
+                allergens: "Gluten, lait",
+                nutrition: "Pour 100g: Energie 495kcal, Matières grasses 27g, Glucides 62g, Protéines 5g"
+            },
+            {
+                id: 4,
+                name: "Macarons assortis",
+                description: "Assortiment de macarons aux saveurs délicates : framboise, pistache, vanille et chocolat.",
+                price: 12.90,
+                image: "/bi3.jpg",
+                stock: 0,
+                ingredients: "Poudre d'amande, sucre, blanc d'œuf, colorants naturels, arômes naturels",
+                allergens: "Fruits à coque, œufs",
+                nutrition: "Pour 100g: Energie 420kcal, Matières grasses 18g, Glucides 58g, Protéines 8g"
+            },
+            {
+                id: 5,
+                name: "Cookies aux pépites de chocolat",
+                description: "Cookies américains garnis de généreuses pépites de chocolat au lait et noir.",
+                price: 6.50,
+                image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                stock: 27,
+                ingredients: "Farine de blé, beurre, sucre, pépites de chocolat 25% (sucre, pâte de cacao, beurre de cacao, émulsifiant: lécithine de soja), œufs, poudre à lever, sel",
+                allergens: "Gluten, lait, œufs, soja",
+                nutrition: "Pour 100g: Energie 490kcal, Matières grasses 24g, Glucides 65g, Protéines 6g"
+            },
+            {
+                id: 6,
+                name: "Financiers aux amandes",
+                description: "Financiers moelleux à base de poudre d'amande, de beurre noisette et de blancs d'œufs.",
+                price: 8.20,
+                image: "/bi4.jpg",
+                stock: 15,
+                ingredients: "Beurre, sucre, poudre d'amande, blanc d'œuf, farine de blé, miel",
+                allergens: "Gluten, fruits à coque, lait, œufs",
+                nutrition: "Pour 100g: Energie 520kcal, Matières grasses 35g, Glucides 45g, Protéines 9g"
+            }
+        ];
+
+        // DOM elements
+        const productsContainer = document.getElementById('products-container');
+        const productModal = document.getElementById('productModal');
+        const cartModal = document.getElementById('cartModal');
+        const modalProductTitle = document.getElementById('modalProductTitle');
+        const modalProductBody = document.getElementById('modalProductBody');
+        const cartModalBody = document.getElementById('cartModalBody');
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('nav ul');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const cartButton = document.getElementById('cart-button');
+        const cartCount = document.querySelector('.cart-count');
+        const contactForm = document.getElementById('contactForm');
+
+        // Initialize cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let cartItems = cart.reduce((total, item) => total + item.quantity, 0);
+        cartCount.textContent = cartItems;
+
+        // Display products
+        function displayProducts() {
+            productsContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                let stockClass = 'in-stock';
+                let stockText = `En stock: ${product.stock}`;
+                
+                if (product.stock === 0) {
+                    stockClass = 'out-of-stock';
+                    stockText = 'Rupture de stock';
+                } else if (product.stock < 10) {
+                    stockClass = 'low-stock';
+                    stockText = `Stock faible: ${product.stock}`;
+                }
+                
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <p class="product-price">${product.price.toFixed(2)} €</p>
+                        <div class="stock-info">
+                            <span class="stock-badge ${stockClass}">${stockText}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-id="${product.id}">Voir détails</button>
+                            <button class="btn add-to-cart" data-id="${product.id}" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productCard);
+            });
+            
+            // Add event listeners to buttons
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = e.target.getAttribute('data-id');
+                    showProductDetails(productId);
+                });
+            });
+            
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = e.target.closest('.add-to-cart').getAttribute('data-id');
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Show product details in modal
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id == productId);
+            
+            if (product) {
+                modalProductTitle.textContent = product.name;
+                
+                modalProductBody.innerHTML = `
+                    <div class="product-detail">
+                        <div class="product-detail-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-detail-info">
+                            <h3>${product.name}</h3>
+                            <p class="product-detail-price">${product.price.toFixed(2)} €</p>
+                            <p class="product-detail-description">${product.description}</p>
+                            
+                            <div class="stock-info">
+                                ${product.stock > 0 ? 
+                                    `<span class="stock-badge in-stock">En stock: ${product.stock}</span>` : 
+                                    `<span class="stock-badge out-of-stock">Rupture de stock</span>`
+                                }
+                            </div>
+                            
+                            <div class="ingredients">
+                                <h4>Ingrédients</h4>
+                                <p>${product.ingredients}</p>
+                            </div>
+                            
+                            <div class="allergens">
+                                <h4>Allergènes</h4>
+                                <p>${product.allergens}</p>
+                            </div>
+                            
+                            <div class="nutrition-info">
+                                <h4>Valeurs nutritionnelles</h4>
+                                <p>${product.nutrition}</p>
+                            </div>
+                            
+                            <button class="btn add-to-cart-modal" data-id="${product.id}" ${product.stock === 0 ? 'disabled' : ''}>
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Add event listener to modal's add to cart button
+                const addToCartBtn = document.querySelector('.add-to-cart-modal');
+                if (addToCartBtn) {
+                    addToCartBtn.addEventListener('click', () => {
+                        addToCart(product.id);
+                        closeModals();
+                    });
+                }
+                
+                productModal.style.display = 'block';
+            }
+        }
+
+        // Show cart modal
+        function showCart() {
+            cartModalBody.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartModalBody.innerHTML = '<div class="empty-cart-message"><p>Votre panier est vide</p></div>';
+            } else {
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const product = products.find(p => p.id == item.id);
+                    const itemTotal = product.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.classList.add('cart-item');
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <div class="cart-item-image">
+                                <img src="${product.image}" alt="${product.name}">
+                            </div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${product.name}</div>
+                                <div class="cart-item-price">${product.price.toFixed(2)} €</div>
+                                <div class="cart-item-quantity">
+                                    <span class="quantity-btn minus" data-id="${product.id}">-</span>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" max="${product.stock}" data-id="${product.id}">
+                                    <span class="quantity-btn plus" data-id="${product.id}">+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <span class="cart-item-remove" data-id="${product.id}"><i class="fas fa-trash"></i></span>
+                        </div>
+                    `;
+                    
+                    cartModalBody.appendChild(cartItem);
+                });
+                
+                const cartTotal = document.createElement('div');
+                cartTotal.classList.add('cart-total');
+                cartTotal.innerHTML = `Total: ${total.toFixed(2)} €`;
+                cartModalBody.appendChild(cartTotal);
+                
+                const cartActions = document.createElement('div');
+                cartActions.classList.add('cart-actions');
+                cartActions.innerHTML = `
+                    <button class="btn btn-danger" id="clear-cart">Vider le panier</button>
+                    <button class="btn" id="checkout">Commander</button>
+                `;
+                cartModalBody.appendChild(cartActions);
+                
+                // Add event listeners to cart items
+                document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const productId = e.target.getAttribute('data-id');
+                        updateCartItemQuantity(productId, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const productId = e.target.getAttribute('data-id');
+                        updateCartItemQuantity(productId, 1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const productId = e.target.getAttribute('data-id');
+                        const newQuantity = parseInt(e.target.value);
+                        setCartItemQuantity(productId, newQuantity);
+                    });
+                });
+                
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const productId = e.target.closest('.cart-item-remove').getAttribute('data-id');
+                        removeFromCart(productId);
+                    });
+                });
+                
+                document.getElementById('clear-cart').addEventListener('click', clearCart);
+                document.getElementById('checkout').addEventListener('click', checkout);
+            }
+            
+            cartModal.style.display = 'block';
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id == productId);
+            
+            if (product) {
+                const existingItem = cart.find(item => item.id == productId);
+                
+                if (existingItem) {
+                    if (existingItem.quantity < product.stock) {
+                        existingItem.quantity++;
+                    } else {
+                        showNotification(`Désolé, il ne reste que ${product.stock} exemplaires de ce produit en stock.`);
+                        return;
+                    }
+                } else {
+                    cart.push({
+                        id: productId,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                showNotification(`${product.name} a été ajouté au panier!`);
+            }
+        }
+
+        // Update cart item quantity
+        function updateCartItemQuantity(productId, change) {
+            const item = cart.find(item => item.id == productId);
+            const product = products.find(p => p.id == productId);
+            
+            if (item && product) {
+                const newQuantity = item.quantity + change;
+                
+                if (newQuantity < 1) {
+                    removeFromCart(productId);
+                } else if (newQuantity > product.stock) {
+                    showNotification(`Désolé, il ne reste que ${product.stock} exemplaires de ce produit en stock.`);
+                } else {
+                    item.quantity = newQuantity;
+                    updateCart();
+                    showCart(); // Refresh cart display
+                }
+            }
+        }
+
+        // Set cart item quantity
+        function setCartItemQuantity(productId, quantity) {
+            const item = cart.find(item => item.id == productId);
+            const product = products.find(p => p.id == productId);
+            
+            if (item && product) {
+                if (quantity < 1) {
+                    removeFromCart(productId);
+                } else if (quantity > product.stock) {
+                    showNotification(`Désolé, il ne reste que ${product.stock} exemplaires de ce produit en stock.`);
+                    item.quantity = product.stock;
+                    updateCart();
+                    showCart(); // Refresh cart display
+                } else {
+                    item.quantity = quantity;
+                    updateCart();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id != productId);
+            updateCart();
+            showCart(); // Refresh cart display
+        }
+
+        // Clear cart
+        function clearCart() {
+            cart = [];
+            updateCart();
+            showCart(); // Refresh cart display
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length > 0) {
+                showNotification('Merci pour votre commande! Elle sera préparée rapidement.');
+                clearCart();
+                closeModals();
+            }
+        }
+
+        // Update cart
+        function updateCart() {
+            cartItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = cartItems;
+            
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Show notification
+        function showNotification(message) {
+            // Remove existing notification if any
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.classList.add('notification');
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Close modals
+        function closeModals() {
+            productModal.style.display = 'none';
+            cartModal.style.display = 'none';
+        }
+
+        // Smooth scroll for anchor links
+        function setupSmoothScroll() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    
+                    if (targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 70,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Event listeners
+        closeModalBtns.forEach(btn => {
+            btn.addEventListener('click', closeModals);
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === productModal || e.target === cartModal) {
+                closeModals();
+            }
+        });
+        
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        cartButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            showCart();
+        });
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification('Votre message a été envoyé avec succès!');
+            contactForm.reset();
+        });
+
+        // Initialize the page
+        displayProducts();
+        setupSmoothScroll();
+    </script>
+</body>
+</html>
